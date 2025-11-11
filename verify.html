@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kết quả xác minh</title>
+  <style>
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:linear-gradient(145deg,#0b1220,#0c1732); color:#e6ecff; display:flex; min-height:100vh}
+    .wrap{max-width:760px; margin:auto; padding:28px}
+    .card{background:rgba(17,26,43,.85); border:1px solid #1f2a44; border-radius:20px; padding:28px}
+    .ok{color:#34d399; font-weight:700}
+    .warn{color:#f59e0b; font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Kết quả</h1>
+      <p id="result">Đang kiểm tra…</p>
+      <p><a href="/">← Nhập ID khác</a></p>
+    </div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || '';
+    // Demo-only: Any ID that includes "AE" passes.
+    const ok = /\bAE[-_]/i.test(id);
+    const el = document.getElementById('result');
+    if (id) {
+      el.innerHTML = ok
+        ? '🟢 <span class="ok">ID hợp lệ</span> • ' + id + ' (demo)'
+        : '🟠 <span class="warn">Không tìm thấy ID</span> • ' + id + ' (demo)';
+    } else {
+      el.textContent = 'Không nhận được ID.';
+    }
+  </script>
+</body>
+</html>
