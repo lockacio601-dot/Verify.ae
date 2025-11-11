@@ -1,47 +1,88 @@
 <!doctype html>
-<html lang="vi">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Product Check • Verify</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <title>بوابة التحقق من الشراء – الإمارات العربية المتحدة</title>
   <style>
-    :root { --bg:#0b1220; --card:#111a2b; --text:#e6ecff; --muted:#99a3c2; --accent:#8ad; }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:linear-gradient(145deg,#0b1220,#0c1732); color:var(--text); display:flex; align-items:center; justify-content:center; padding:24px}
-    .card{width:100%; max-width:560px; background:rgba(17,26,43,.85); border:1px solid #1f2a44; border-radius:20px; padding:28px; box-shadow:0 10px 30px rgba(0,0,0,.35); backdrop-filter: blur(6px);}
-    h1{font-size:22px; margin:0 0 8px}
-    p{margin:0 0 22px; color:var(--muted)}
-    label{display:block; font-weight:600; margin:0 0 8px}
-    input{width:100%; padding:14px 16px; border-radius:12px; border:1px solid #2a3a5c; background:#0e1729; color:var(--text); outline:none}
-    input:focus{border-color:#4b6aa8; box-shadow:0 0 0 3px rgba(75,106,168,.25)}
-    .row{display:flex; gap:10px; margin-top:14px}
-    button{flex:1; padding:12px 16px; border-radius:12px; border:0; font-weight:600; cursor:pointer}
-    .primary{background:#3b82f6; color:white}
-    .secondary{background:#1f2a44; color:var(--text); border:1px solid #2a3a5c}
-    .help{font-size:12px; color:#90a3d0; margin-top:10px}
-    .brand{display:flex; align-items:center; gap:10px; margin-bottom:14px}
-    .dot{width:10px; height:10px; border-radius:50%; background:#34d399}
-    .legal{margin-top:18px; font-size:12px; color:#90a3d0}
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background: #f7f7f8;
+      direction: rtl;
+    }
+    .card {
+      background: #fff;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+      text-align: right;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+    p {
+      color: #555;
+      margin: 0 0 18px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: right;
+    }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #111;
+      color: #fff;
+    }
+    small {
+      display: block;
+      color: #888;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="brand"><div class="dot"></div><strong>Verification Portal</strong></div>
-    <h1>Kiểm tra sản phẩm</h1>
-    <p>Nhập <strong>ID mua hàng</strong> để xác minh.</p>
-    <label for="orderId">ID mua hàng</label>
-    <input id="orderId" type="text" placeholder="VD: AE-2025-XXXXX" autocomplete="off" />
-    <div class="row">
-      <button class="secondary" onclick="window.location.href='/intro.html'">Giới thiệu</button>
-      <button class="primary" id="verifyBtn">Kiểm tra</button>
-    </div>
-    <div class="help">Lưu ý: cổng xác minh chỉ phục vụ trong UAE.</div>
-    <div class="legal">This is a generic verification portal template. No brand affiliation.</div>
-  </main>
-  <script src="script.js"></script>
+  <div class="card">
+    <h1>تحقق من عملية الشراء</h1>
+    <p>أدخل رقم الشراء الخاص بك. الوصول متاح فقط داخل دولة الإمارات العربية المتحدة.</p>
+    <form id="f">
+      <input id="pid" name="pid" placeholder="مثال: AE-9X2M-6KQ4" required />
+      <button type="submit">تحقق</button>
+      <small>بالمتابعة، فإنك توافق على شروط التحقق.</small>
+    </form>
+  </div>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pid = document.getElementById('pid').value.trim();
+      // TODO: إرسال إلى API الفعلي الخاص بك:
+      // const r = await fetch('/api/verify', {
+      //   method: 'POST',
+      //   headers: {'Content-Type':'application/json'},
+      //   body: JSON.stringify({pid})
+      // });
+      // const data = await r.json();
+      // عرض النتيجة...
+      alert('تم الإرسال: ' + pid + '\n(هنا سيتم الاتصال بواجهة التحقق الخاصة بك)');
+    });
+  </script>
 </body>
 </html>
